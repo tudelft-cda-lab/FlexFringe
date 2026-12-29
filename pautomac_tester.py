@@ -39,7 +39,7 @@ def maxnorm(trueprobs, testprobs):
    sumt = number(0.0)
    for index in range(len(trueprobs)):
        term = abs(trueprobs[index] - testprobs[index])
-       sumt = max(sumt,term)
+       sumt = term if term > sumt else sumt
    return sumt
 
 def sumnorm(trueprobs, testprobs):
