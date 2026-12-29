@@ -8,6 +8,35 @@ This branch represents the publication "Learning state machines via efficient ha
 
 The experiments can be run via the 'perplexity_eval.sh' shell-script from a Linux command line. Only the ini-file in the first line has to be changed to switch from Alergia to CMS and back. It will produce a file called 'perplexities.txt', which can then be plotted by the 'plot_results.py' python script. The scrip can take multiple '.txt' files as produced by the shell script as well. 
 
+## Important: What's missing
+
+Unfortunately the .ini files have not been commited to this branch. They should be easily retrievable though with a little bit of experimentation. As for **Alergia**, we recommend starting with ini/alergia.ini. The two interesting parameters are: 
+
+- confidence_bound: This is the alpha-parameter as described in the publication.
+- kstate: This is the paramter of k, and it's values are described in the publication as well. 
+- largestblue: Interesting to reduce noise. If 1 only merges with the 'largest' blue state in each iteration, i.e. the current blue state that has been traversed by the most input traces during initialization.
+
+Additionally, add:
+- mode: batch or stream; described in publication
+
+As for the **CMS** heuristic, a good starting point is copying the Alergia ini file, then adding the CMS specific parameters. These are: 
+
+- numoftables: Number of rows per sketch.
+- vectordimension: The number of colums per sketch.
+- distancemetric: Choose 1.
+- randominitialization: This is how the hash-functions will get seeded. Choose 1.
+- futuresteps: Described in publication. For fair comparison, should mirror ktail value of alergia.
+
+Note that you will also have to adapt the following:
+- heuristic-name: cms
+- data-name: cms_data
+- confidence_bound: Same as in alergia, but might need readjustment.
+- ktail: Set to 0 for fair comparison.
+
+For reference we added two .ini file in directory ini/, but the paramaters might diverge from the original publication. 
+
+For prediction, see file ini/predict-cms.ini. The heuristic and data-name might need to be adjusted.
+
 ## What this repositor contains ##
 
 This repository contains the latest release version of flexfringe.
