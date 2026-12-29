@@ -88,6 +88,7 @@ tail::tail(tail* ot){
 }
 
 void tail::initialize(tail* ot){
+    if(split_from == nullptr) delete td;
     if(ot != nullptr){
         td = ot->td;
         tr = ot->tr;

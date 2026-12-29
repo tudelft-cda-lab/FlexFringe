@@ -526,13 +526,15 @@ set<apta_node*>* apta_node::get_sources(){
 APTA_iterator::APTA_iterator(apta_node* start){
     base = start;
     current = start;
+    visited.insert(start);
 }
 
 void APTA_iterator::increment() {
     guard_map::iterator it;
     for(it = current->guards.begin();it != current->guards.end(); ++it) {
         apta_node *target = it->second->target;
-        if (target != nullptr && target->source == current) {
+        if (target != nullptr && target->source == current && visited.find(target) == visited.end()) {
+            visited.insert(target);
             q.push(target);
         }
     }
@@ -547,13 +549,16 @@ void APTA_iterator::increment() {
 merged_APTA_iterator::merged_APTA_iterator(apta_node* start){
     base = start;
     current = start;
+    visited.insert(start);
 }
 
 void merged_APTA_iterator::increment() {
     guard_map::iterator it;
     for(it = current->guards.begin();it != current->guards.end(); ++it) {
         apta_node *target = it->second->target;
-        if (target != nullptr && target->source->find() == current && target->representative == nullptr) {
+        if (target != nullptr && target->source->find() == current && target->representative == nullptr
+                && visited.find(target) == visited.end()) {
+            visited.insert(target);
             q.push(target);
         }
     }
@@ -573,8 +578,9 @@ void merged_APTA_iterator_func::increment() {
     guard_map::iterator it;
     for(it = current->guards.begin();it != current->guards.end(); ++it) {
         apta_node *target = it->second->target;
-        if (target != nullptr && target->source->find() == current && target->representative == nullptr) {
-            if(!check_function(current)) q.push(target);
+        if (target != nullptr && target->source->find() == current && target->representative == nullptr
+                && visited.find(target) == visited.end()) {
+            if(!check_function(current)){ visited.insert(target); q.push(target); }
         }
     }
     if(!q.empty()) {
@@ -594,7 +600,9 @@ void blue_state_iterator::increment() {
         guard_map::iterator it;
         for (it = current->guards.begin(); it != current->guards.end(); ++it) {
             apta_node *target = it->second->target;
-            if (target != nullptr && target->source->find() == current && target->representative == nullptr) {
+            if (target != nullptr && target->source->find() == current && target->representative == nullptr
+                    && visited.find(target) == visited.end()) {
+                visited.insert(target);
                 q.push(target);
             }
         }
@@ -615,8 +623,9 @@ void red_state_iterator::increment() {
         guard_map::iterator it;
         for (it = current->guards.begin(); it != current->guards.end(); ++it) {
             apta_node *target = it->second->target;
-            if (target != nullptr && target->source->find() == current && target->representative == nullptr) {
-                if(target->red) q.push(target);
+            if (target != nullptr && target->source->find() == current && target->representative == nullptr
+                    && visited.find(target) == visited.end()) {
+                if(target->red){ visited.insert(target); q.push(target); }
             }
         }
     }

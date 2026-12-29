@@ -91,11 +91,12 @@ public:
     apta_node* current;
 
     queue<apta_node*> q;
-    
+    set<apta_node*> visited;
+
     APTA_iterator(apta_node* start);
 
     virtual void increment();
-    
+
     apta_node* operator*() const { return current; }
     APTA_iterator& operator++() { increment(); return *this; }
 };
@@ -106,6 +107,7 @@ public:
     apta_node* current;
 
     queue<apta_node*> q;
+    set<apta_node*> visited;
 
     merged_APTA_iterator(apta_node* start);
 
