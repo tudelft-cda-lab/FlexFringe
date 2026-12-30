@@ -3,6 +3,16 @@
 
 Flexfringe, formerly DFASAT, is a flexible state-merging framework written in C++. It consists of a core state merging framework, several different merging routines, a predict module, and an active learning module.
 
+## About this branch ##
+
+This branch can be used to reproduce the publication "PDFA Distillation with Error Bound Guarantees"; Robert Baumgartner, Sicco Verwer; CIAA 2024
+
+In order to run the experiements Flexfringe has to be built, and the hyperparameters to run the algorithm with can be found in **ini/weighted_lsharp.ini**. The only parameter that needs to be adjusted when running the experiments is the value for mu. The values used for mu can be extracted from the publications. But it should be taken into account that the precise value depends on the actual model to distill from.
+
+In order to reproduce the experiments the datasets have to fetched, and a model has to be trained on the datasets. Note that in order to extract from a neural network the file given by source/active_learning/system_under_learning/neural_network_suls/python/connectors/nn_connector_template.py has to implemented and handed over as an argument to the algorithm. An example of how to do this is given by file run_distillation_example.py, which can be run on branch https://github.com/tudelft-cda-lab/FlexFringe/tree/Publications/learnaut24
+
+A detailed description of how to preprocess the datasets can be found in the publication and its linked resources.
+
 # Install
 
 ## Docker
