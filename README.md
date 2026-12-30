@@ -2,6 +2,13 @@
 
 flexfringe (formerly DFASAT), a flexible state-merging framework written in C++.
 
+## About this branch ##
+
+This branch contains the source code to the publication "Learning state machines from data streams: A generic strategy and an improved heuristic"; Robert Baumgartner, Sicco Verwer; International Conference for Grammatical Inference ICGI 2023.
+
+To run the experiments the two shell scripts perplexity_eval*.sh have to be run in order. Names might have to adjusted in the scripts, particularly which 
+.ini files to point them to. Hyperparameters can be found in the appendix of the publication. For plotting the results we provide the plot_results.py scripts, individual plots might have to be adjusted for proper annotations.
+
 ## What this repositor contains ##
 
 This repository contains the latest release version of flexfringe.
