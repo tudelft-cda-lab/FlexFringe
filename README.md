@@ -2,6 +2,12 @@
 
 flexfringe (formerly DFASAT), a flexible state-merging framework written in C++.
 
+## About this branch ##
+
+This branch contains the necessary files for the publication "PDFA Distillation via String Probability Queries"; Robert Baumgartner, Sicco Verwer; LearnAUT 2024.
+
+In order to run the experiments there are several .ipynb scripts in the root directory of this repository. Note that it is necessary to first download the TAYSIR dataset underlying the publication, and then point the scripts to the relevant paths via the paths given at the top of the scripts. 
+
 ## What this repositor contains ##
 
 This repository contains the latest release version of flexfringe.
